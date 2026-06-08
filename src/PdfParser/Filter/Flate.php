@@ -55,6 +55,11 @@ class Flate implements FilterInterface
                     return $data;
                 }
 
+                // only try the zlib fallback if data length is > 2
+                if (!isset($oData[2])) {
+                    return '';
+                }
+
                 // Try this fallback (remove the zlib stream header)
                 $data = @(gzinflate(substr($oData, 2)));
 

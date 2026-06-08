@@ -72,6 +72,12 @@ class FlateTest extends TestCase
         $this->assertSame('', $filter->decode(''));
     }
 
+    public function testInvalidZlibStream()
+    {
+        $filter = new Flate();
+        $this->assertSame('', $filter->decode("\x78\xda"));
+    }
+
     /**
      * @covers \setasign\Fpdi\PdfParser\Filter\Flate::decode
      */
